@@ -1,0 +1,6 @@
+{{ assign start = "" }}
+{% if include.start %}
+{{ assign start = include.start | prefix: "&start=" }}
+{% endif %}
+<iframe class="embedded-video" width="640" height="390" src="https://www.youtube.com/embed/{{ include.id }}?modestbranding=1{{ start }}" frameborder="0" allowfullscreen></iframe>
+

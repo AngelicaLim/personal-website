@@ -1,0 +1,22 @@
+<div class="sidebar">
+  <div class="container">
+    <div class="sidebar-about">
+      <h1>
+		  <a href="{% link index.md %}">Angelica Lim, Ph.D.</></a>
+      </h1>
+    </div>
+
+	<img src="/photos/angelica-new.png" />
+
+    <nav class="sidebar-nav">
+      <a class="sidebar-nav-item" href="{% link index.md %}">About</a>
+      <a class="sidebar-nav-item" href="{% link _pages/publications.md %}">Publications</a>
+      <a class="sidebar-nav-item" href="{% link _pages/cv.md %}">CV</a>
+      <a class="sidebar-nav-item" href="{% link _pages/press.md %}">Press</a>
+    </nav>
+
+	<div class="footer">
+		<p>&copy; {{ site.time | date: '%Y' }}. All rights reserved.</p>
+	</div>
+  </div>
+</div>

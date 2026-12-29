@@ -1,0 +1,352 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+@font-face {
+  font-family: 'monserrat';
+  src: url('/assets/fonts/Montserrat-ThinItalic.woff') format('woff');
+}
+
+//$header-font-family: "HammersmithOne";
+//$small: 600px !default;
+//$medium: 768px !default;
+//$medium-wide: 900px !default;
+//$large: 1024px !default;
+$media-desktop: 600px;
+//$max-width: $x-large !default;
+
+$primary-color: #DB325A;
+$text-color: #515151;
+$link-color: $primary-color;
+$link-color-hover: lighten($primary-color, 20%);
+$background-color: #fff;
+
+$font-family: Helvetica, Arial, sans-serif;
+$display-font-family: "monserrat", Helvetica, Arial, sans-serif;
+$sidebar-font-color: rgba(0,0,0,.5);
+$sidebar-background-color: #eee;
+$sidebar-width: 14rem;
+
+* {
+  -webkit-box-sizing: border-box;
+     -moz-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: $font-family;
+  font-size: 16px;
+  line-height: 1.5;
+}
+@media (min-width: $media-desktop) {
+  html {
+    //font-size: 20px;
+  }
+}
+
+
+body {
+  color: $text-color;
+  background-color: $background-color;
+  -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+}
+
+a {
+  color: $link-color;
+  text-decoration: underline;
+}
+a:hover,
+a:focus {
+  text-decoration: underline;
+  color: $link-color-hover;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: $display-font-family;
+  margin-bottom: .5rem;
+  font-weight: bold;
+  line-height: 1.25;
+  color: $primary-color;
+  text-rendering: optimizeLegibility;
+}
+h1 {
+  font-size: 2rem;
+}
+h2 {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+}
+h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+}
+h4, h5, h6 {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+}
+
+/* Body text */
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+strong {
+  color: #303030;
+}
+
+
+/* Lists */
+ul, ol, dl {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+dt {
+  font-weight: bold;
+}
+dd {
+  margin-bottom: .5rem;
+}
+
+/* Misc */
+hr {
+  position: relative;
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #fff;
+}
+
+abbr {
+  font-size: 85%;
+  font-weight: bold;
+  color: #555;
+  text-transform: uppercase;
+}
+abbr[title] {
+  cursor: help;
+  border-bottom: 1px dotted #e5e5e5;
+}
+
+/* Code */
+code,
+pre {
+  font-family: Menlo, Monaco, "Courier New", monospace;
+}
+code {
+  padding: .25em .5em;
+  font-size: 85%;
+  color: #bf616a;
+  background-color: #f9f9f9;
+  border-radius: 3px;
+}
+pre {
+  display: block;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  font-size: .8rem;
+  line-height: 1.4;
+  white-space: pre;
+  white-space: pre-wrap;
+  word-break: break-all;
+  word-wrap: break-word;
+  background-color: #f9f9f9;
+}
+pre code {
+  padding: 0;
+  font-size: 100%;
+  color: inherit;
+  background-color: transparent;
+}
+
+/* Pygments via Jekyll */
+.highlight {
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+.highlight pre {
+  margin-bottom: 0;
+}
+
+
+/* Quotes */
+blockquote {
+  padding: .5rem 1rem;
+  margin: .8rem 0;
+  color: #7a7a7a;
+  border-left: .25rem solid #e5e5e5;
+}
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+@media (min-width: $media-desktop) {
+  blockquote {
+    padding-right: 5rem;
+    padding-left: 1.25rem;
+  }
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  margin: 0 0 1rem;
+  border-radius: 5px;
+}
+
+/* Tables */
+table {
+  margin-bottom: 1rem;
+  width: 100%;
+  border: 1px solid #e5e5e5;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: .25rem .5rem;
+  border: 1px solid #e5e5e5;
+}
+tbody tr:nth-child(odd) td,
+tbody tr:nth-child(odd) th {
+  background-color: #f9f9f9;
+}
+
+
+
+
+ul {
+  list-style: none;
+}
+
+ul li::before {
+  content: "\25AA";
+  color: $primary-color;
+  font-weight: bold; /* If you want it to be bold */
+  display: inline-block; /* Needed to add space between the bullet and the text */
+  width: 1em; /* Also needed for space (tweak if needed) */
+  margin-left: -1em; /* Also needed for space (tweak if needed) */
+}
+
+
+/*
+ * Posts and pages
+ *
+ * Each post is wrapped in `.post` and is used on default and post layouts. Each
+ * page is wrapped in `.page` and is only used on the page layout.
+ */
+
+.page-title {
+  margin-top: 0;
+}
+
+
+
+
+/*
+ * Sidebar
+ *
+ * Flexible banner for housing site name, intro, and "footer" content. Starts
+ * out above content in mobile and later moves to the side with wider viewports.
+ */
+
+.sidebar {
+  text-align: center;
+  padding: 2rem 1rem;
+  img
+  {
+	  margin-left: auto;
+	  margin-right: auto;
+  }
+}
+@media (min-width: $media-desktop) {
+  .sidebar {
+    //position: fixed;
+    //top: 0;
+    //left: 0;
+    //bottom: 0;
+	float: left;
+    width: $sidebar-width;
+    text-align: left;
+  }
+}
+
+/* About section */
+.sidebar-about h1 {
+  margin-top: 0;
+  font-size: 2.25rem;
+  a
+  {
+	  color: #000;
+	  text-decoration: none;
+  }
+  a:hover
+  {
+	  color: #333;
+  }
+}
+
+/* Sidebar nav */
+.sidebar-nav {
+  margin-bottom: 1rem;
+}
+.sidebar-nav-item {
+  display: block;
+  line-height: 1.75;
+}
+a.sidebar-nav-item:hover,
+a.sidebar-nav-item:focus {
+  text-decoration: underline;
+}
+.sidebar-nav-item.active {
+  font-weight: bold;
+}
+
+.container
+{
+	margin-left: auto;
+	margin-right: auto;
+}
+@media (min-width: $media-desktop) {
+  .container {
+	  max-width: 58rem;
+  }
+}
+
+.content {
+  //max-width: 38rem;
+  padding-left:  1rem;
+  padding-right: 1rem;
+  padding-top:    4rem;
+  padding-bottom: 4rem;
+  margin-left:  auto;
+  margin-right: auto;
+}
+
+@media (min-width: $media-desktop) {
+  .content {
+    margin-left: $sidebar-width;
+    margin-right: 2rem;
+  }
+}
+
+.footer
+{
+	font-size: 0.8rem;
+	color: #888;
+}
+
+.embedded-video
+{
+	width: 100%;
+}
